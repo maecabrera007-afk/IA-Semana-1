@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melina IA — Asistente Apícola</title>
+  <link rel="stylesheet" href="/CSS/styles.css">
+</head>
+<body>
+
+  <!-- Fondo decorativo de panal y partículas de polen -->
+  <aside class="honeycomb-bg" aria-hidden="true"></aside>
+
+  <main class="app-fullscreen">
+    <!-- Cabecera superior -->
+    <header class="top-bar">
+      <section class="brand">
+        <span class="brand-hex" aria-hidden="true">⬡</span>
+        <hgroup>
+          <h1>Melina IA · Apiario El Panal</h1>
+          <p>Asistente de apicultura, miel pura y derivados</p>
+        </hgroup>
+      </section>
+
+      <nav class="top-actions" aria-label="Controles principales">
+        <!-- Selector rápido de estados para pruebas UX -->
+        <ul class="state-pills">
+          <li><a href="#estado-vacio">1. Inicio</a></li>
+          <li><a href="#estado-cargando">2. Cargando</a></li>
+          <li><a href="#estado-respuesta">3. Respuesta</a></li>
+          <li><a href="#estado-error">4. Error</a></li>
+        </ul>
+
+        <!-- Salida obligatoria a humano -->
+        <a href="#derivar-humano" class="btn-humano">
+          Hablar con un apicultor
+        </a>
+      </nav>
+    </header>
+
+    <!-- Aviso visible de límites de IA -->
+    <aside class="ai-disclaimer" role="note">
+      <strong>Aviso de transparencia:</strong> Soy una inteligencia artificial. Puedo cometer errores; verifica siempre dosis, tratamientos de colmena o cotizaciones finales con nuestro equipo.
+    </aside>
+
+    <!-- Zona central responsive con la abeja interactiva + estados -->
+    <section class="workspace" aria-live="polite">
+
+      <!-- ESTADO 1: VACÍO -->
+      <article id="estado-vacio" class="state-view default-view">
+        <figure class="bee-stage bee-idle">
+          <svg class="bee-svg" viewBox="0 0 160 140" role="img" aria-label="Abeja Melina saludando">
+            <!-- Alas -->
+            <ellipse class="wing wing-left" cx="62" cy="44" rx="22" ry="13" transform="rotate(-25 62 44)" />
+            <ellipse class="wing wing-right" cx="98" cy="44" rx="22" ry="13" transform="rotate(25 98 44)" />
+            <!-- Aguijón -->
+            <polygon points="80,118 74,104 86,104" fill="#451a03" />
+            <!-- Cuerpo -->
+            <ellipse cx="80" cy="78" rx="30" ry="32" fill="#fbbf24" stroke="#451a03" stroke-width="3.5" />
+            <!-- Franjas -->
+            <path d="M52,70 Q80,76 108,70" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round" />
+            <path d="M53,85 Q80,91 107,85" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round" />
+            <path d="M60,99 Q80,103 100,99" fill="none" stroke="#451a03" stroke-width="5" stroke-linecap="round" />
+            <!-- Antenas -->
+            <path d="M69,48 Q60,30 50,32" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round" />
+            <circle cx="50" cy="32" r="3.5" fill="#451a03" />
+            <path d="M91,48 Q100,30 110,32" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round" />
+            <circle cx="110" cy="32" r="3.5" fill="#451a03" />
+            <!-- Ojos y sonrisa -->
+            <circle cx="69" cy="58" r="4" fill="#1f2937" />
+            <circle cx="91" cy="58" r="4" fill="#1f2937" />
+            <circle cx="63" cy="63" r="3.5" fill="#f87171" opacity="0.65" />
+            <circle cx="97" cy="63" r="3.5" fill="#f87171" opacity="0.65" />
+            <path d="M74,62 Q80,68 86,62" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          <figcaption class="bee-speech">¡Hola! Soy <strong>Melina</strong>. Elige una pregunta o escríbeme abajo.</figcaption>
+        </figure>
+
+        <ul class="prompt-cards">
+          <li>
+            <a href="#estado-cargando" class="prompt-card">
+              <span class="card-tag">Ventas por mayor</span>
+              <strong>"¿Cuál es el precio mayorista del kilo de miel multifloral y qué presentaciones manejan?"</strong>
+            </a>
+          </li>
+          <li>
+            <a href="#estado-cargando" class="prompt-card">
+              <span class="card-tag">Calidad y pureza</span>
+              <strong>"¿Cómo diferenciar miel cristalizada natural de miel adulterada con jarabe?"</strong>
+            </a>
+          </li>
+          <li>
+            <a href="#estado-cargando" class="prompt-card">
+              <span class="card-tag">Manejo de apiario</span>
+              <strong>"¿Qué alimentación de apoyo necesita una colmena fuerte en temporada de lluvias?"</strong>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <!-- ESTADO 2: CARGANDO -->
+      <article id="estado-cargando" class="state-view">
+        <p class="user-msg">
+          ¿Cuál es el precio mayorista del kilo de miel multifloral y qué presentaciones manejan?
+        </p>
+
+        <figure class="bee-stage bee-searching">
+          <svg class="bee-svg" viewBox="0 0 160 140" role="img" aria-label="Abeja Melina buscando información">
+            <ellipse class="wing wing-fast-l" cx="62" cy="44" rx="22" ry="13" transform="rotate(-25 62 44)" />
+            <ellipse class="wing wing-fast-r" cx="98" cy="44" rx="22" ry="13" transform="rotate(25 98 44)" />
+            <polygon points="80,118 74,104 86,104" fill="#451a03" />
+            <ellipse cx="80" cy="78" rx="30" ry="32" fill="#fbbf24" stroke="#451a03" stroke-width="3.5" />
+            <path d="M52,70 Q80,76 108,70" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round" />
+            <path d="M53,85 Q80,91 107,85" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round" />
+            <path d="M60,99 Q80,103 100,99" fill="none" stroke="#451a03" stroke-width="5" stroke-linecap="round" />
+            <path d="M69,48 Q60,30 50,32" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round" />
+            <circle cx="50" cy="32" r="3.5" fill="#451a03" />
+            <path d="M91,48 Q100,30 110,32" fill="none" stroke="#451a03" stroke-width="3" stroke-linecap="round" />
+            <circle cx="110" cy="32" r="3.5" fill="#451a03" />
+            <!-- Ojos concentrados -->
+            <circle cx="69" cy="57" r="4.5" fill="#1f2937" />
+            <circle cx="91" cy="57" r="4.5" fill="#1f2937" />
+            <circle cx="80" cy="64" r="3" fill="#451a03" />
+          </svg>
+          <figcaption class="loading-status">
+            <span class="pulse-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <strong>Buscando en el catálogo y fichas del apiario...</strong>
+            <small>Verificando precios vigentes 2026</small>
+          </figcaption>
+        </figure>
+
+        <nav class="flow-controls" aria-label="Continuar simulación">
+          <a href="#estado-respuesta" class="btn-flow btn-ok">Ver respuesta encontrada →</a>
+          <a href="#estado-error" class="btn-flow btn-fail">Simular error de conexión →</a>
+        </nav>
+      </article>
+
+      <!-- ESTADO 3: RESPUESTA CON FUENTE VERIFICABLE -->
+      <article id="estado-respuesta" class="state-view">
+        <p class="user-msg">
+          ¿Cuál es el precio mayorista del kilo de miel multifloral y qué presentaciones manejan?
+        </p>
+
+        <section class="answer-layout">
+          <figure class="bee-mini bee-happy" aria-hidden="true">
+            <svg viewBox="0 0 160 140">
+              <ellipse class="wing wing-left" cx="62" cy="44" rx="22" ry="13" transform="rotate(-25 62 44)" />
+              <ellipse class="wing wing-right" cx="98" cy="44" rx="22" ry="13" transform="rotate(25 98 44)" />
+              <polygon points="80,118 74,104 86,104" fill="#451a03" />
+              <ellipse cx="80" cy="78" rx="30" ry="32" fill="#fbbf24" stroke="#451a03" stroke-width="3.5" />
+              <path d="M52,70 Q80,76 108,70" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round" />
+              <path d="M53,85 Q80,91 107,85" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round" />
+              <path d="M65,58 Q69,53 73,58" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round" />
+              <path d="M87,58 Q91,53 95,58" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round" />
+              <path d="M73,62 Q80,70 87,62" fill="none" stroke="#451a03" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+          </figure>
+
+          <section class="answer-bubble">
+            <p>
+              El precio mayorista de nuestra <strong>miel multifloral 100% pura</strong> (pedidos desde 10 kg) es de <strong>$24.000 COP por kilogramo</strong>. Contamos con tres presentaciones listas para despacho:
+            </p>
+            <ul>
+              <li><strong>Frasco de vidrio (500 g):</strong> Etiquetado para venta al detal en tiendas y mercados.</li>
+              <li><strong>Galón grado alimenticio (3.5 kg):</strong> Ideal para panaderías, restaurantes y repostería.</li>
+              <li><strong>Caneca sellada (25 kg):</strong> Formato industrial y distribución regional.</li>
+            </ul>
+
+            <!-- Fuente visible obligatoria -->
+            <footer class="verified-source">
+              <strong>Fuente verificable:</strong> Lista Oficial de Precios Mayoristas y Derivados Apícolas 2026 — <em>Apiario El Panal (Pág. 4, Tabla de Mieles)</em>.
+            </footer>
+          </section>
+        </section>
+
+        <nav class="flow-controls">
+          <a href="#estado-vacio" class="btn-flow">Hacer otra consulta</a>
+          <a href="#derivar-humano" class="btn-flow btn-ok">Cotizar pedido con un apicultor</a>
+        </nav>
+      </article>
+
+      <!-- ESTADO 4: ERROR HONESTO + REINTENTAR -->
+      <article id="estado-error" class="state-view">
+        <p class="user-msg">
+          ¿Cuál es el precio mayorista del kilo de miel multifloral y qué presentaciones manejan?
+        </p>
+
+        <section class="error-panel" role="alert">
+          <figure class="bee-mini bee-dizzy" aria-hidden="true">
+            <svg viewBox="0 0 160 140">
+              <ellipse cx="62" cy="44" rx="22" ry="13" transform="rotate(-15 62 44)" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+              <ellipse cx="98" cy="44" rx="22" ry="13" transform="rotate(15 98 44)" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5" />
+              <polygon points="80,118 74,104 86,104" fill="#451a03" />
+              <ellipse cx="80" cy="78" rx="30" ry="32" fill="#fbbf24" stroke="#451a03" stroke-width="3.5" />
+              <path d="M52,70 Q80,76 108,70" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round" />
+              <path d="M53,85 Q80,91 107,85" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round" />
+              <!-- Ojos en X (error) -->
+              <path d="M65,54 L73,62 M73,54 L65,62" stroke="#991b1b" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M87,54 L95,62 M95,54 L87,62" stroke="#991b1b" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M74,66 Q80,61 86,66" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </figure>
+
+          <section class="error-copy">
+            <h2>No pudimos conectar con el inventario del apiario</h2>
+            <p>
+              Ocurrió una falla temporal al consultar la base de precios y disponibilidad. No te preocupes, puedes reintentar la consulta o hablar directo con nuestro equipo.
+            </p>
+            <nav class="error-buttons">
+              <a href="#estado-cargando" class="btn-retry">Reintentar ahora</a>
+              <a href="#derivar-humano" class="btn-humano-alt">Contactar al apicultor</a>
+            </nav>
+          </section>
+        </section>
+      </article>
+
+    </section>
+
+    <!-- Barra de entrada inferior fija -->
+    <form class="input-dock" action="#estado-cargando">
+      <label for="chat-input" class="sr-only">Escribe tu pregunta sobre miel, propóleo o colmenas</label>
+      <input 
+        type="text" 
+        id="chat-input" 
+        placeholder="Escribe tu duda sobre miel, polen, propóleo o colmenas..."
+        value="¿Cuál es el precio mayorista del kilo de miel multifloral?"
+      >
+      <button type="submit" class="btn-submit">Enviar</button>
+    </form>
+  </main>
+
+  <!-- Modal CSS puro para derivación a humano -->
+  <aside id="derivar-humano" class="modal-backdrop" aria-labelledby="human-modal-title">
+    <section class="modal-box">
+      <h2 id="human-modal-title">Conexión directa con Apicultor / Asesor</h2>
+      <p>
+        Estás saliendo del asistente automático. Un maestro apicultor o asesor comercial te atenderá personalmente.
+      </p>
+      <ul class="human-info">
+        <li><strong>Atención directa:</strong> Lunes a sábado · 7:00 a. m. a 5:00 p. m.</li>
+        <li><strong>Respuesta promedio:</strong> Menos de 15 minutos</li>
+        <li><strong>WhatsApp Apiario El Panal:</strong> +57 300 555 0192</li>
+      </ul>
+      <a href="#estado-vacio" class="btn-submit">Volver al asistente</a>
+    </section>
+  </aside>
+
+</body>
+</html>
