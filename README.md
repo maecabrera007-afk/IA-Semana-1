@@ -1,43 +1,76 @@
-# IA-Semana-1
 # 🐝 Melina IA — Asistente Virtual Apícola (Apiario El Panal)
 
-- **Entrega:** Semana 1 de IA · Trayecto 2 (Taller de Experiencia de Usuario para una aplicación con IA)
-- **Tecnologías:** HTML5 semántico y CSS3 puro (sin JavaScript)
+Entrega final del módulo de **Inteligencia Artificial (Trayecto 2)**.
 
-## 📋 Descripción del proyecto
+- **Chatbot publicado (Lovable + OpenRouter):** [PEGA_AQUI_TU_ENLACE_DE_LOVABLE]
+- **Fecha de entrega:** viernes 18 de diciembre de 2026
 
-**Melina IA** es una maqueta navegable (prototipo estático) diseñada para guiar a apicultores, distribuidores y clientes finales en consultas técnicas sobre el manejo de colmenas y la comercialización de miel pura y sus derivados (propóleo, polen, cera).
+## 📂 Estructura del repositorio
 
-El prototipo está construido al 100 % con **HTML5** y **CSS3** (empleando el selector `:target`, diseño *responsive* a pantalla completa `100dvh` y animaciones SVG), permitiendo validar el flujo de interacción completo antes de integrar un modelo de lenguaje real.
+```text
+├── maqueta-html/
+│   ├── index.html                  # Maqueta estática original (HTML5 semántico)
+│   └── styles.css                  # Estilos responsive, panal hexagonal y animaciones SVG
+├── capturas/                       # Evidencias visuales de los 4 estados y pruebas JS
+│   ├── 01-estado-vacio.png
+│   ├── 02-estado-cargando.png
+│   ├── 03-estado-respuesta.png
+│   ├── 04-estado-error.png
+│   └── 05-pruebas-js.png
+├── ia-responsable.js               # Funciones de privacidad (Regex) y bloqueo de alto impacto
+├── DECISIONES_IA_RESPONSABLE.md    # Reglas verificables de la Semana 2
+└── README.md                       # Resumen de funciones, decisiones y enlaces
+```
 
-## 🔄 Flujo de interacción y estados maquetados
+## 🧪 Flujo de interacción y estados (Maqueta HTML/CSS)
 
-La interfaz contempla los cuatro estados fundamentales de una experiencia conversacional con IA:
+La maqueta ubicada en `maqueta-html/index.html` es 100 % navegable sin JavaScript (mediante selectores `:target` en CSS) y permite recorrer los 4 estados obligatorios del asistente **Melina IA — Apiario El Panal**:
 
-1. **Estado Vacío (`#estado-vacio`):** Recibe al usuario con la mascota animada (**Melina**) y tres tarjetas de preguntas sugeridas por categoría (*Ventas por mayor*, *Calidad y pureza* y *Manejo de apiario*), además de una barra inferior para escribir consultas.
-2. **Estado Cargando (`#estado-cargando`):** Muestra la burbuja de la pregunta enviada junto con una animación de búsqueda rápida y un mensaje de estado (*"Buscando en el catálogo y fichas del apiario..."*) para evitar incertidumbre mientras responde el sistema.
-3. **Estado de Respuesta con Fuente Verificable (`#estado-respuesta`):**
-   - **Pregunta de ejemplo:** *"¿Cuál es el precio mayorista del kilo de miel multifloral y qué presentaciones manejan?"*
-   - **Respuesta y trazabilidad:** Presenta los precios vigentes ($24.000 COP/kg desde 10 kg) y formatos de empaque, acompañada obligatoriamente por el bloque de **Fuente verificable** (*Lista Oficial de Precios Mayoristas y Derivados Apícolas 2026 — Apiario El Panal, Pág. 4*).
-4. **Estado de Error Honesto (`#estado-error`):** Evita códigos técnicos crudos (como `Error 500`) y explica con claridad la falla temporal al consultar el inventario, ofreciendo dos acciones inmediatas: **Reintentar ahora** o **Contactar al apicultor**.
+1. **Estado vacío (`#vacio`):** Saludo inicial con la abeja SVG animada y tarjetas de preguntas sugeridas.
+2. **Estado cargando (`#cargando`):** Indicador visual de búsqueda para evitar que el usuario piense que la página se congeló.
+3. **Estado respuesta (`#respuesta`):** Pregunta de ejemplo sobre precios mayoristas, respuesta clara con **fuente verificable** (*Lista Oficial de Precios Mayoristas 2026 — Apiario El Panal, Pág. 4*).
+4. **Estado error honesto (`#error`):** Mensaje claro cuando no se encuentra un dato o falla el servicio, sin códigos técnicos, con botones **Reintentar** y **Hablar con un apicultor**.
 
-## 🛡️ Elementos de confianza y control humano
+En todos los estados permanecen visibles:
+- El **aviso de límites** en la parte superior advirtiendo que Melina es una IA y puede cometer errores.
+- El botón **Hablar con un apicultor** que abre el modal de contacto humano (`#modal-humano`).
 
-- **Aviso de límites a la vista:** Ubicado de forma permanente en la franja superior bajo la cabecera (*"Aviso de transparencia: Soy una inteligencia artificial. Puedo cometer errores..."*), garantizando que el usuario conozca los alcances del sistema antes de interactuar.
-- **Salida hacia una persona real:** Botón siempre visible en la cabecera (**"Hablar con un apicultor"**) y accesos directos en los estados de respuesta y error. Al seleccionarlo (`#derivar-humano`), despliega los canales directos de atención humana, horarios y tiempo estimado de respuesta (< 15 minutos).
+## 🔧 Correcciones realizadas después de probar con otro equipo
 
-## 🧪 Hallazgos y mejoras tras pruebas con otro equipo
+| # | Hallazgo en la prueba con el otro equipo | Corrección aplicada en HTML/CSS |
+| :--- | :--- | :--- |
+| **1** | El aviso de límites estaba al pie de página y nadie lo leía antes de escribir. | Se movió a una **franja superior permanente** bajo la cabecera con contraste alto. |
+| **2** | En el estado de error aparecía solo un texto plano y el usuario no sabía qué hacer después. | Se agregó un mensaje honesto con dos acciones claras: **Reintentar** y **Hablar con un apicultor**. |
+| **3** | En pantalla de celular el chat generaba desbordamiento horizontal y el botón humano se escondía. | Se ajustó el contenedor principal a `100dvh`, diseño *responsive* con Flexbox/Grid y cabecera fija. |
 
-Se realizó una prueba de usabilidad en silencio con integrantes de otro clan bajo la tarea concreta de consultar el precio mayorista de la miel y contactar a un asesor humano. A partir de la observación se aplicaron tres mejoras:
+## 🛡️ Resumen de funciones y decisiones de IA responsable
 
-| Hallazgo detectado | Corrección aplicada en la interfaz |
-| :--- | :--- |
-| **Jerarquía visual:** En pantallas de escritorio, la abeja guía se percibía pequeña frente al tamaño de las tarjetas de sugerencias. | Se amplió el tamaño responsivo del SVG principal (hasta `225px` en escritorio y `96px` en las respuestas) para reforzar la identidad visual y la claridad de sus expresiones por estado. |
-| **Navegación entre estados:** Al querer probar el estado de error después de ver una respuesta, los usuarios debían regresar al inicio y pasar por "Cargando". | Se añadió una barra superior de selección rápida (`1. Inicio`, `2. Cargando`, `3. Respuesta`, `4. Error`) y controles directos debajo de cada tarjeta. |
-| **Salida humana en fallos:** Ante el mensaje de error, los usuarios buscaban la solución dentro de la misma alerta roja antes de mirar la cabecera. | Se integró el botón **"Contactar al apicultor"** junto a **"Reintentar ahora"** dentro del contenedor de error. |
+- **Uso por varios usuarios:**
+  - La sesión y el historial de conversación se mantienen aislados en el cliente (por usuario/pestaña), sin mezclar datos ni guardar conversaciones en una base de datos compartida sin consentimiento.
+  - Antes de enviar cualquier consulta al modelo, `ocultarDatosPrivados()` enmascara correos, celulares y documentos de identidad (Ley 1581 de 2012).
+  - Interfaz *responsive* (`100dvh`) pensada para apicultores, distribuidores y clientes finales desde celular o computador.
 
-## 🚀 Cómo ejecutar la maqueta
+- **Aviso de que se está usando IA:**
+  - Franja superior permanente que advierte que **Melina IA** es una inteligencia artificial y puede cometer errores.
+  - Cada respuesta identifica que fue generada por el asistente virtual y mantiene siempre visible el botón **Hablar con un apicultor** para derivar el caso a una persona real.
 
-1. Descarga o clona este repositorio.
-2. Asegúrate de mantener `index.html` y `styles.css` en la misma carpeta.
-3. Abre `index.html` directamente en cualquier navegador web moderno (Chrome, Firefox, Edge o Safari) o usando *Live Server*.
+- **Medidas para evitar datos inventados (alucinaciones):**
+  - **Fuente obligatoria:** Toda respuesta comercial o técnica cita el documento y página exacta de respaldo (*Lista Oficial de Precios Mayoristas 2026 — Apiario El Panal, Pág. 4*).
+  - **Apego al catálogo:** El *system prompt* prohíbe inventar precios, promociones o dosis no registradas; si no hay información, el asistente lo admite honestamente y ofrece derivación humana.
+  - **Bloqueo de alto impacto:** Ante consultas críticas (bebés, embarazo, alergias, diabetes, antibióticos), `detectarAltoImpacto()` frena la llamada al modelo y entrega un mensaje preventivo fijo con derivación humana.
+
+## 📸 Capturas de evidencia
+
+![Estado vacío](/img/01-estado-vacio.png)
+![Estado cargando](/img/02-estado-cargando.png)
+![Estado respuesta](/img/03-estado-respuesta.png)
+![Estado error](/img/04-estado-error.png)
+![Pruebas de IA responsable](/img/05-pruebas-js.png)
+
+## 🚀 Cómo probar los archivos locales
+
+1. Abre `maqueta-html/index.html` en cualquier navegador moderno.
+2. Para probar las reglas de IA responsable en consola, ejecuta:
+   ```bash
+   node ia-responsable.js
+   ```
