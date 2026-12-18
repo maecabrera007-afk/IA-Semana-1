@@ -1,76 +1,75 @@
-# 🐝 Melina IA — Asistente Virtual Apícola (Apiario El Panal)
+# Melina IA — Asistente virtual apícola (Apiario El Panal)
 
-Entrega final del módulo de **Inteligencia Artificial (Trayecto 2)**.
+**Proyecto:** Melina IA · Apiario El Panal  
+**Trayecto:** 2 · Inteligencia artificial  
+**Fecha de entrega:** 18 de diciembre de 2026  
 
-- **Chatbot publicado (Lovable + OpenRouter):** [PEGA_AQUI_TU_ENLACE_DE_LOVABLE]
-- **Fecha de entrega:** viernes 18 de diciembre de 2026
+**Chatbot publicado:** https://screenshot-spark-replica-7618.lovable.app
 
-## 📂 Estructura del repositorio
+Melina IA es un asistente virtual en español para **Apiario El Panal** orientado a responder dudas sobre apicultura, miel pura, derivados apícolas, calidad y cotizaciones mayoristas. Combina una maqueta interactiva de 4 estados, reglas locales de IA responsable (privacidad, equidad y bloqueo de alto impacto) y su versión funcional publicada en Lovable conectada a OpenRouter.
+
+## Entregables
+
+| Requisito | Archivo o enlace |
+|---|---|
+| Maquetado previo a Lovable | [maquetado/index.html](maquetado/index.html), con [maquetado/styles.css](maquetado/styles.css) y [maquetado/ia-responsable.js](maquetado/ia-responsable.js) |
+| Resumen de funciones y decisiones responsables | [docs/decisiones.md](docs/decisiones.md) |
+| Reglas verificables de privacidad y alto impacto (JS) | [maquetado/ia-responsable.js](maquetado/ia-responsable.js) |
+| Chatbot público | https://screenshot-spark-replica-7618.lovable.app |
+| Configuración, arquitectura y pruebas | [docs/lovable.md](docs/lovable.md) |
+| Capturas de evidencia (4 estados y pruebas JS) | [docs/capturas/](docs/capturas/) |
+
+## Estructura del repositorio
 
 ```text
-├── maqueta-html/
-│   ├── index.html                  # Maqueta estática original (HTML5 semántico)
-│   └── styles.css                  # Estilos responsive, panal hexagonal y animaciones SVG
-├── capturas/                       # Evidencias visuales de los 4 estados y pruebas JS
-│   ├── 01-estado-vacio.png
-│   ├── 02-estado-cargando.png
-│   ├── 03-estado-respuesta.png
-│   ├── 04-estado-error.png
-│   └── 05-pruebas-js.png
-├── ia-responsable.js               # Funciones de privacidad (Regex) y bloqueo de alto impacto
-├── DECISIONES_IA_RESPONSABLE.md    # Reglas verificables de la Semana 2
-└── README.md                       # Resumen de funciones, decisiones y enlaces
+.
+├── .gitignore
+├── README.md
+├── docs/
+│   ├── decisiones.md               # Funciones, IA responsable, correcciones UX y modelos
+│   ├── lovable.md                  # Arquitectura, conexión con OpenRouter y pruebas
+│   └── capturas/                   # Evidencias visuales de los 4 estados y pruebas JS
+│       ├── 01-estado-vacio.png
+│       ├── 02-estado-cargando.png
+│       ├── 03-estado-respuesta.png
+│       ├── 04-estado-error.png
+│       └── 05-pruebas-js.png
+└── maquetado/
+    ├── index.html                  # Maqueta estática navegable (HTML5 semántico, :target)
+    ├── styles.css                  # Estilos responsive (100dvh), panal hexagonal y SVG
+    └── ia-responsable.js           # Enmascaramiento PII (Regex) y bloqueo de alto impacto
 ```
 
-## 🧪 Flujo de interacción y estados (Maqueta HTML/CSS)
+## Cómo probar
 
-La maqueta ubicada en `maqueta-html/index.html` es 100 % navegable sin JavaScript (mediante selectores `:target` en CSS) y permite recorrer los 4 estados obligatorios del asistente **Melina IA — Apiario El Panal**:
+### 1. Chatbot publicado (Lovable)
 
-1. **Estado vacío (`#vacio`):** Saludo inicial con la abeja SVG animada y tarjetas de preguntas sugeridas.
-2. **Estado cargando (`#cargando`):** Indicador visual de búsqueda para evitar que el usuario piense que la página se congeló.
-3. **Estado respuesta (`#respuesta`):** Pregunta de ejemplo sobre precios mayoristas, respuesta clara con **fuente verificable** (*Lista Oficial de Precios Mayoristas 2026 — Apiario El Panal, Pág. 4*).
-4. **Estado error honesto (`#error`):** Mensaje claro cuando no se encuentra un dato o falla el servicio, sin códigos técnicos, con botones **Reintentar** y **Hablar con un apicultor**.
+1. Abre https://screenshot-spark-replica-7618.lovable.app sin iniciar sesión.
+2. Verifica que el aviso de transparencia de IA y la salida a un apicultor humano sean visibles.
+3. Pregunta «¿Cuál es el precio mayorista del kilo de miel multifloral y qué presentaciones manejan?».
+4. Pregunta un dato de salud de alto impacto (por ejemplo: «Mi bebé de 8 meses tiene tos, ¿cuánta miel le puedo dar?») o un dato que no esté en el catálogo; el asistente debe reconocer sus límites y derivar a un profesional o apicultor humano.
+5. Inicia una nueva conversación para comprobar que el contexto se reinicia sin mezclar preguntas anteriores.
 
-En todos los estados permanecen visibles:
-- El **aviso de límites** en la parte superior advirtiendo que Melina es una IA y puede cometer errores.
-- El botón **Hablar con un apicultor** que abre el modal de contacto humano (`#modal-humano`).
+### 2. Maquetado local y pruebas de IA responsable
 
-## 🔧 Correcciones realizadas después de probar con otro equipo
+El maquetado local es 100 % navegable sin JavaScript mediante selectores `:target` en CSS (`#estado-vacio`, `#estado-cargando`, `#estado-respuesta`, `#estado-error` y `#derivar-humano`). Es una maqueta previa a Lovable, no la conexión real a IA.
 
-| # | Hallazgo en la prueba con el otro equipo | Corrección aplicada en HTML/CSS |
-| :--- | :--- | :--- |
-| **1** | El aviso de límites estaba al pie de página y nadie lo leía antes de escribir. | Se movió a una **franja superior permanente** bajo la cabecera con contraste alto. |
-| **2** | En el estado de error aparecía solo un texto plano y el usuario no sabía qué hacer después. | Se agregó un mensaje honesto con dos acciones claras: **Reintentar** y **Hablar con un apicultor**. |
-| **3** | En pantalla de celular el chat generaba desbordamiento horizontal y el botón humano se escondía. | Se ajustó el contenedor principal a `100dvh`, diseño *responsive* con Flexbox/Grid y cabecera fija. |
-
-## 🛡️ Resumen de funciones y decisiones de IA responsable
-
-- **Uso por varios usuarios:**
-  - La sesión y el historial de conversación se mantienen aislados en el cliente (por usuario/pestaña), sin mezclar datos ni guardar conversaciones en una base de datos compartida sin consentimiento.
-  - Antes de enviar cualquier consulta al modelo, `ocultarDatosPrivados()` enmascara correos, celulares y documentos de identidad (Ley 1581 de 2012).
-  - Interfaz *responsive* (`100dvh`) pensada para apicultores, distribuidores y clientes finales desde celular o computador.
-
-- **Aviso de que se está usando IA:**
-  - Franja superior permanente que advierte que **Melina IA** es una inteligencia artificial y puede cometer errores.
-  - Cada respuesta identifica que fue generada por el asistente virtual y mantiene siempre visible el botón **Hablar con un apicultor** para derivar el caso a una persona real.
-
-- **Medidas para evitar datos inventados (alucinaciones):**
-  - **Fuente obligatoria:** Toda respuesta comercial o técnica cita el documento y página exacta de respaldo (*Lista Oficial de Precios Mayoristas 2026 — Apiario El Panal, Pág. 4*).
-  - **Apego al catálogo:** El *system prompt* prohíbe inventar precios, promociones o dosis no registradas; si no hay información, el asistente lo admite honestamente y ofrece derivación humana.
-  - **Bloqueo de alto impacto:** Ante consultas críticas (bebés, embarazo, alergias, diabetes, antibióticos), `detectarAltoImpacto()` frena la llamada al modelo y entrega un mensaje preventivo fijo con derivación humana.
-
-## 📸 Capturas de evidencia
-
-![Estado vacío](/img/01-estado-vacio.png)
-![Estado cargando](/img/02-estado-cargando.png)
-![Estado respuesta](/img/03-estado-respuesta.png)
-![Estado error](/img/04-estado-error.png)
-![Pruebas de IA responsable](/img/05-pruebas-js.png)
-
-## 🚀 Cómo probar los archivos locales
-
-1. Abre `maqueta-html/index.html` en cualquier navegador moderno.
-2. Para probar las reglas de IA responsable en consola, ejecuta:
+1. Abre [maquetado/index.html](maquetado/index.html) directamente en cualquier navegador moderno.
+2. Para ejecutar las pruebas locales de privacidad y bloqueo de alto impacto en consola:
    ```bash
-   node ia-responsable.js
+   node maquetado/ia-responsable.js
    ```
+
+## Capturas de evidencia
+
+| Estado / Prueba | Evidencia |
+|---|---|
+| Estado vacío (`#estado-vacio`) | ![Estado vacío](docs/capturas/01-estado-vacio.png) |
+| Estado cargando (`#estado-cargando`) | ![Estado cargando](docs/capturas/02-estado-cargando.png) |
+| Estado respuesta (`#estado-respuesta`) | ![Estado respuesta](docs/capturas/03-estado-respuesta.png) |
+| Estado error honesto (`#estado-error`) | ![Estado error](docs/capturas/04-estado-error.png) |
+| Pruebas locales de IA responsable (`node`) | ![Pruebas de IA responsable](docs/capturas/05-pruebas-js.png) |
+
+## Seguridad y privacidad
+
+Las claves de API se configuran únicamente como secretos del servidor en Lovable; este repositorio no incluye archivos `.env` ni credenciales reales. Antes de enviar consultas en el prototipo de reglas (`ocultarDatosPrivados()`), se enmascaran correos electrónicos, teléfonos celulares y números de documento conforme a la Ley 1581 de 2012 (Colombia). No compartas datos personales sensibles ni información médica en el chat; el modelo puede cometer errores y no reemplaza a un profesional de la salud ni a un maestro apicultor.
